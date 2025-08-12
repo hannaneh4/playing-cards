@@ -1,6 +1,31 @@
 import json
 import random
 
+
+def comparison(selected , player_cards , computer_cards ):
+    if selected == 1:
+         player = player_cards[0]["year"]
+         computer = computer_cards[0]["year"]
+    if selected == 2:
+        player = player_cards[0]["horsepower"]
+        computer = computer_cards[0]["horsepower"]
+    if selected == 3:
+        player = player_cards[0]["fuel_consumption"]
+        computer = computer_cards[0]["fuel_consumption"]
+    if selected == 4:
+        player = player_cards[0]["price"]
+        computer = computer_cards[0]["price"]
+    if player == computer:
+        print("Equal")
+        return 0
+    if player > computer:
+        print("winner")
+        return 1
+    else:
+        print("loser")
+        return -1
+
+
 cars = [
     {"brand": "Toyota", "model": "Corolla", "year": 2020, "horsepower": 132, "fuel_consumption": 6.5, "price": 20000},
     {"brand": "Toyota", "model": "Camry", "year": 2021, "horsepower": 203, "fuel_consumption": 7.8, "price": 25000},
@@ -33,13 +58,38 @@ with open("cars.json", "w", encoding="utf-8") as file:
 
 print("hello")
 player_cards = random.sample(cars , 12)
-cp_cards = [car for car in cars if car not in player_cards]
+computer_cards = [car for car in cars if car not in player_cards]
 
-print(player_cards[0])
-print("1. year \n2. horsepower \n3. fuel_consumption \n4. price")
-selected = int(input("Enter a number : "))
-if selected == 1:
-    player = player_cards[0]["year"]
-print(player)
+while True:
+    print(player_cards[0])
+    print("1. year \n2. horsepower \n3. fuel_consumption \n4. price")
+    selected = int(input("Enter a number : "))
+    score = comparison( selected , player_cards , computer_cards)
+    if score == 1:
+        card_c = computer_cards[0]
+        computer_cards.pop(0)
+        player_cards.append(card_c)
+        card_p = player_cards[0]
+        player_cards.pop(0)
+        player_cards.append(card_p)
+    if score == 0:
+        card_c = computer_cards[0]
+        computer_cards.pop(0)
+        computer_cards.append(card_c)
+        card_p = player_cards[0]
+        player_cards.pop(0)
+        player_cards.append(card_p)
+    if score == -1:
+        card_c = computer_cards[0]
+        computer_cards.pop(0)
+        computer_cards.append(card_c)
+        card_p = player_cards[0]
+        player_cards.pop(0)
+        computer_cards.append(card_p)
+    number = len(player_cards)
+    print(f"number of cards : {number}")
+    if len(player_cards) == 0 or len(player_cards) == 24 :
+        break
+print("finish")
 
 
